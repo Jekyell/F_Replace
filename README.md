@@ -1,5 +1,6 @@
 # F_Replace（FGO Replace）
 
+> 本模块完全免费，仅供个人学习与交流使用，任何收费转售行为均与作者无关。唯一官方发布渠道：[Telegram 频道 (@fgomod)](https://t.me/fgomod)
 
 ## 目录
 
@@ -13,6 +14,9 @@
   - [资源格式与优先级](#资源格式与优先级)
   - [各类型替换细节说明](#各类型替换细节说明)
 - [特色功能指南](#特色功能指南)
+  - [Live2D 动态立绘与个人空间同步](#live2d-动态立绘与个人空间同步)
+  - [3D 全息闪卡与自定义裁剪上传](#3d-全息闪卡与自定义裁剪上传)
+  - [无缝转场与全链路性能优化](#无缝转场与全链路性能优化)
   - [自定义加载图像与交互编辑](#自定义加载图像与交互编辑)
   - [超分图集按需自动下载](#超分图集按需自动下载)
 - [工具与扩展接口](#工具与扩展接口)
@@ -59,10 +63,13 @@
 
 ### 国服使用说明
 
-国服版本（`FRep_CN`）无需下载日服 mapping 汉化仓库。开启 `TextReplace`、`MasterDataReplace`、`LocalizationReplace` 与 `ScriptReplace` 即可进行反和谐或自定义文本替换；其余图像替换、3D 全息闪卡、动画跳过、帧率解锁、底层性能优化与超分自动下载等功能与日服一致。
+国服版本（`FRep_CN`）无需下载日服 mapping 汉化仓库。如需反和谐或自定义文本替换，开启 `TextReplace`、`MasterDataReplace`、`LocalizationReplace` 与 `ScriptReplace` 即可；其余图像替换、Live2D 动态立绘与个人空间同步、3D 全息闪卡与自定义裁剪上传、从者/礼装/助战筛选增强、宝具护眼黑屏、无缝转场、动画跳过、帧率解锁、底层全链路性能优化与超分自动下载等功能与日服保持一致。
 
 - **替换词配置**：可在 App 内直接编辑（本地不存在时会自动释放内置默认词库至 `Mod/anti_harmony.json`），也可手动下载 [替换词文件](https://t.me/fgomod/924) 放入 `Mod/anti_harmony.json`（兼容旧路径 `Mod/F_Replace/anti_harmony.json`，优先读取前者）。
-- **区服差异**：`FontReplace`（字体替换）、`UIReplace`（UI 图集单精灵替换）、`AutoMappingDownload` 与 `AutoCommandCardNpCardTextDownload` 为日服专属功能，国服无需配置。
+- **卡框名字反和谐**：保持 `ImageReplace=1`，下载 [国服反和谐卡框名字.zip](https://t.me/fgomod/996) 并解压放入 `Mod/Figure/CharaGraph/` 即可。
+- **区服差异**：
+  - `FontReplace`（字体替换）、`UIReplace`（UI 图集单精灵替换）、`AutoMappingDownload` 与 `AutoCommandCardNpCardTextDownload` 为日服专属功能，国服无需配置。
+  - 国服默认关闭 `TextReplace`、`LocalizationReplace`、`ScriptReplace`、`MasterDataReplace` 与 `LoadingOverlay`（日服默认开启），按需在 App 配置页启用即可。
 
 <details>
 <summary>💡 自定义替换词文件 anti_harmony.json 结构说明</summary>
@@ -98,7 +105,7 @@
 
 ## 配置文件说明 (`frep.config`)
 
-首次启动游戏或打开 App 配置页时，会在 `Mod/configs/` 目录下自动生成 `frep.config` 配置文件（`1` 为开启，`0` 为关闭）。Root（LSPosed）与无 Root（LSPatch + Shizuku）用户均推荐直接在 App 配置页可视化修改；未使用 Shizuku 时也可手动编辑此文件：
+首次启动游戏或打开 App 配置页时，会在 `Mod/configs/` 目录下自动生成 `frep.config` 配置文件（`1` 为开启，`0` 为关闭）。Root（LSPosed）与无 Root（LSPatch + Shizuku）用户均推荐直接在 App 配置页可视化修改；未使用 Shizuku 时也可手动编辑此文件（以下默认值为日服标准，国服差异见上节说明）：
 
 ```ini
 # ==================== 1. 文本与资源替换 ====================
@@ -114,14 +121,12 @@ UIReplace=1                           # UI 界面单精灵替换 (仅日服) [�
 ImageReplace=1                        # 从者卡面/立绘/贴图图像替换总开关 [需重启]
 FaceReplace=1                         # 从者头像替换 [需重启]
 MasterImageReplace=1                  # 御主头像与立绘替换 [需重启]
-HoloCharaGraph=0                      # 3D 全息闪卡 - 标准卡面 (CharaGraph) [即时]
-HoloFace=0                            # 3D 全息闪卡 - 从者头像 (Face) [即时]
-HoloNarrowFigure=0                    # 3D 全息闪卡 - 编队窄条 (NarrowFigure) [即时]
 
 # ==================== 3. 动画跳过与性能 ====================
-FadeOptimize=1                        # 淡入淡出转场优化 [即时]
+FadeOptimize=1                        # 转场优化（无缝定格转场、跳过启动页/Logo、消除公告禁触硬直）[即时]
+NpWhiteFadeToBlack=1                  # 宝具前后白屏转黑屏护眼过渡 [即时]
 AssetLoadOptimize=1                   # 资源并发加载优化 [即时]
-RuntimePerfOptimize=1                 # 底层运行性能优化 [即时]
+RuntimePerfOptimize=1                 # 底层运行性能优化（冷启动、列表滑动、编队/进战/回大厅全链路加速）[即时]
 SkipServantCombine=0                  # 跳过从者强化动画 [即时]
 SkipLimitUpCombine=0                  # 跳过灵基再临动画 [即时]
 SkipSkillCombine=0                    # 跳过技能强化动画 [即时]
@@ -135,7 +140,20 @@ SkipNoblePhantasm=0                   # 跳过宝具动画 [即时]
 UnlockFPS=0                           # 解锁游戏帧率上限 [需重启]
 FPS=60                                # 目标帧率 (UnlockFPS=1 时生效，范围 15~240) [需重启]
 
-# ==================== 4. 按需自动下载 ====================
+# ==================== 4. 扩展功能 ====================
+ServantTraitFilter=1                  # 从者筛选增强 - 扩展特性筛选项 [即时]
+ServantFilterPresetBar=1              # 从者筛选增强 - 显示顶部快捷筛选预设栏 [即时]
+ServantEquipFilterPreset=1            # 概念礼装筛选预设栏 [即时]
+SupportFilterEnhance=1                # 助战筛选增强（多条件预设筛选控制台）[即时]
+HoloCharaGraph=0                      # 3D 全息闪卡 - 标准卡面 (CharaGraph) [即时]
+HoloFace=0                            # 3D 全息闪卡 - 从者头像 (Face) [即时]
+HoloNarrowFigure=0                    # 3D 全息闪卡 - 编队窄条 (NarrowFigure) [即时]
+Live2DFigure=1                        # Live2D 动态立绘替换 [即时]
+Live2DPointerTrack=1                  # Live2D 手势滑动追踪 [即时]
+Live2DTerminalSync=1                  # 主大厅同步个人空间中意从者与语音互动 [即时]
+Live2DRememberMyRoomLimit=1           # 记住个人空间切换的再临阶段/灵衣形态 [即时]
+
+# ==================== 5. 按需自动下载 ====================
 AutoMappingDownload=0                 # 游戏启动时自动更新 mapping 汉化仓库 (仅日服) [需重启]
 AutoCharaFigureDownload=0             # 从者立绘超分自动下载 (CharaFigure) [即时]
 AutoCharaGraphDownload=0              # 从者卡面超分自动下载 (CharaGraph) [即时]
@@ -145,13 +163,13 @@ AutoStatusDownload=0                  # 状态图超分自动下载 (Status) [�
 AutoCommandCardNpCardTextDownload=0   # 宝具卡中文文本图自动下载 (仅日服) [即时]
 AutoCommandCardSvtImgDownload=0       # 指令卡从者贴图自动下载 (仅调试) [即时]
 
-# ==================== 5. 加载图与数值参数 ====================
+# ==================== 6. 加载图与数值参数 ====================
 LoadingOverlay=1                      # 自定义加载动画显示 [即时]
 LoadingOverlayEdit=0                  # 加载图交互编辑模式 (长按加载图拖拽缩放) [即时]
 MARGIN_RIGHT=45                       # 加载图右边距 (单位: DP，可为负数) [即时]
 MARGIN_BOTTOM=14                      # 加载图下边距 (单位: DP，可为负数) [即时]
 IMAGE_SIZE=150                        # 加载图显示尺寸 (单位: DP，范围 32~1000) [即时]
-LoadingFPS=24                         # 加载图动画播放帧率 (单位: FPS，范围 1~120) [需重启]
+LoadingFPS=24                         # 加载图动画播放帧率 (单位: FPS，范围 1~120) [即时]
 ```
 
 ---
@@ -169,44 +187,52 @@ LoadingFPS=24                         # 加载图动画播放帧率 (单位: FPS
 
 ```text
 Mod/
-├── .gitignore                  # 自定义忽略更新文件规则 (语法与 Git 一致，可选)
+├── .gitignore                              # 自定义忽略更新文件规则 (语法与 Git 一致，可选)
 ├── configs/
-│   └── frep.config             # 模块核心配置文件
-├── anti_harmony.json           # 国服文本替换词库 (优先读取，可由 App 可视化编辑)
-├── F_Replace/                  # 文本/数据替换词库 (亦兼容旧路径 F_Replace/anti_harmony.json)
-├── Font                        # 自定义字体 AssetBundle 文件 (仅日服)
-├── UI/                         # UI 图集单精灵替换 PNG 目录 (仅日服)
-│   ├── <AtlasName>/            # 指定图集名匹配 (优先)
-│   └── <SpriteName>.png        # 全局精灵名兜底匹配
+│   ├── frep.config                         # 模块核心配置文件
+│   ├── servant_trait_filter.json           # 从者扩展筛选状态 (模块自动管理)
+│   ├── servant_filter_presets.json         # 从者顶部筛选预设 (模块自动管理)
+│   ├── servant_equip_filter_presets.json   # 概念礼装顶部筛选预设 (模块自动管理)
+│   └── support_filter_presets.json         # 助战筛选增强预设 (模块自动管理)
+├── anti_harmony.json                       # 国服文本替换词库 (优先读取，可由 App 可视化编辑)
+├── live2d_myroom_limit.ini                 # 个人空间立绘形态记忆记录 (模块自动管理)
+├── F_Replace/                              # 文本/数据替换词库 (亦兼容旧路径 F_Replace/anti_harmony.json)
+├── Cache/                                  # 各类解码缓存、自动下载清单与闪卡原图副本 (模块自动管理)
+├── Font                                    # 自定义字体 AssetBundle 文件 (仅日服)
+├── UI/                                     # UI 图集单精灵替换 PNG 目录 (仅日服)
+│   ├── <AtlasName>/                        # 指定图集名匹配 (优先)
+│   └── <SpriteName>.png                    # 全局精灵名兜底匹配
 ├── Figure/
-│   ├── CharaFigure/            # 从者立绘 (Form/ 特殊形态, Lock/ 表情锁定)
-│   │   └── AutoDownload/       # 自动下载超分图集缓存
-│   ├── CharaGraph/             # 从者卡面
-│   │   └── AutoDownload/       # 自动下载超分图集缓存
-│   ├── Faces/                  # 从者头像
-│   │   └── AutoDownload/       # 自动下载超分图集缓存
-│   ├── NarrowFigure/           # 窄版卡面
-│   │   └── AutoDownload/       # 自动下载超分图集缓存
-│   ├── Status/                 # 状态详情立绘
-│   │   └── AutoDownload/       # 自动下载超分图集缓存
-│   ├── CommandCard/            # 指令卡通用色卡文字图片
-│   │   ├── NpText/             # 宝具卡文本图片替换
-│   │   │   └── AutoDownload/   # 自动下载中文宝具卡文本缓存
-│   │   └── SvtImg/             # 指令卡人物贴图替换
-│   │       └── AutoDownload/   # 自动下载指令卡从者贴图缓存 (仅调试)
-│   ├── Load/                   # 自定义加载图像与动画 (animation.png + animation.json)
-│   └── Master/                 # 御主头像与立绘 (Lock/ 全局锁定, equipXXXXX/ 按礼装)
-├── Models/                     # 从者战斗模型与贴图
-│   ├── Motion/                 # 动作包替换
-│   ├── Camera/                 # 镜头包替换
-│   ├── Effect/Weapon/          # 武器特效替换
-│   └── Audio/                  # 战斗语音/音频替换
-├── Np/                         # 从者宝具模型与贴图资源
-│   └── Audio/                  # 宝具音频替换
-├── Script/                     # 单 .txt 剧情文本文件
-├── ScriptBundle/               # .fgsb 剧情打包文件
-├── ScriptVoice/                # 剧情文本自定义语音
-└── LocalizationJpn.txt         # 本地化替换文本
+│   ├── Live2D/                             # Live2D 动态立绘资产包目录
+│   │   └── <imageId>/                      # 按从者立绘 imageId 存放 (含 manifest.json / model.json / parts/)
+│   ├── CharaFigure/                        # 从者立绘 (Form/ 特殊形态, Lock/ 表情锁定)
+│   │   └── AutoDownload/                   # 自动下载超分图集缓存
+│   ├── CharaGraph/                         # 从者卡面 (国服反和谐卡框名字图亦放于此)
+│   │   └── AutoDownload/                   # 自动下载超分图集缓存
+│   ├── Faces/                              # 从者头像
+│   │   └── AutoDownload/                   # 自动下载超分图集缓存
+│   ├── NarrowFigure/                       # 窄版卡面
+│   │   └── AutoDownload/                   # 自动下载超分图集缓存
+│   ├── Status/                             # 状态详情立绘
+│   │   └── AutoDownload/                   # 自动下载超分图集缓存
+│   ├── CommandCard/                        # 指令卡通用色卡文字图片
+│   │   ├── NpText/                         # 宝具卡文本图片替换
+│   │   │   └── AutoDownload/               # 自动下载中文宝具卡文本缓存
+│   │   └── SvtImg/                         # 指令卡人物贴图替换
+│   │       └── AutoDownload/               # 自动下载指令卡从者贴图缓存 (仅调试)
+│   ├── Load/                               # 自定义加载图像与动画 (animation.png + animation.json)
+│   └── Master/                             # 御主头像与立绘 (Lock/ 全局锁定, equipXXXXX/ 按礼装)
+├── Models/                                 # 从者战斗模型与贴图
+│   ├── Motion/                             # 动作包替换
+│   ├── Camera/                             # 镜头包替换
+│   ├── Effect/Weapon/                      # 武器特效替换
+│   └── Audio/                              # 战斗语音/音频替换
+├── Np/                                     # 从者宝具模型与贴图资源
+│   └── Audio/                              # 宝具音频替换
+├── Script/                                 # 单 .txt 剧情文本文件
+├── ScriptBundle/                           # .fgsb 剧情打包文件
+├── ScriptVoice/                            # 剧情文本自定义语音
+└── LocalizationJpn.txt                     # 本地化替换文本
 ```
 
 ---
@@ -216,23 +242,25 @@ Mod/
 > [!WARNING]
 > 高清超分与动态卡面（MP4 / WebP）会增加内存与显存开销。建议静态图保持原图 2 倍超分，动态卡面控制在 60 帧以内，避免低内存设备出现 OOM 或闪退。
 >
-> 动图首次加载会在后台生成缓存，期间偶有短暂卡顿属于正常现象，缓存生成完成后即可流畅复用。
+> 动图首次加载会在后台生成缓存，期间偶有短暂卡顿属于正常现象，缓存生成完成后即可流畅复用。静态 WebP 与 PNG 均走高速静图管线（自动识别多帧动图与单帧静图）。
 
 ### 资源格式与优先级
 
 | 资源类型 | 对应目录 | 支持格式 | 格式读取优先级 | 备注 |
 | :--- | :--- | :--- | :--- | :--- |
-| **从者卡面** (`CharaGraph`) | `Figure/CharaGraph/` | `.mp4`, `.webp`, `.png` | `mp4` → `webp` → `png` | 支持动图与 3D 闪卡 |
-| **窄卡面** (`NarrowFigure`) | `Figure/NarrowFigure/` | `.mp4`, `.webp`, `.png` | `mp4` → `webp` → `png` | 四角切角，支持 3D 闪卡 |
-| **头像** (`Face`) | `Figure/Faces/` | `.mp4`, `.webp`, `.png` | `mp4` → `webp` → `png` | 左上+右上切角，支持 3D 闪卡 |
-| **状态立绘** (`Status`) | `Figure/Status/` | `.png`, `.astc`, `.astc.zstd` | `png` → `astc` → `astc.zstd` | 不支持动图 |
-| **剧情立绘** (`CharaFigure`) | `Figure/CharaFigure/` | `.png`, `.astc`, `.astc.zstd` | `png` → `astc` → `astc.zstd` | 不支持动图 |
+| **从者卡面** (`CharaGraph`) | `Figure/CharaGraph/` | `.mp4`, `.webp`, `.png`, `.astc`, `.astc.zstd` | `mp4` → `webp` → `png` → `astc` → `astc.zstd` | 自动区分动/静 WebP，支持 3D 闪卡与游戏内上传裁剪 |
+| **窄卡面** (`NarrowFigure`) | `Figure/NarrowFigure/` | `.mp4`, `.webp`, `.png` | `mp4` → `webp` → `png` | 四角切角，支持 3D 闪卡与游戏内上传裁剪 |
+| **头像** (`Face`) | `Figure/Faces/` | `.mp4`, `.webp`, `.png` | `mp4` → `webp` → `png` | 左上+右上切角，支持 3D 闪卡与游戏内上传裁剪 |
+| **状态立绘** (`Status`) | `Figure/Status/` | `.webp`, `.png`, `.astc`, `.astc.zstd` | `webp` → `png` → `astc` → `astc.zstd` | 支持静态 WebP |
+| **剧情立绘** (`CharaFigure`) | `Figure/CharaFigure/` | `.png`, `.astc`, `.astc.zstd` | `png` → `astc` → `astc.zstd` | 不支持动图（动态立绘请使用 Live2D） |
+| **Live2D 动态立绘** (`Live2D`) | `Figure/Live2D/<imageId>/` | 资产包 (`manifest.json` + `model.json` + `parts/`) | 部件支持 `.webp` / `.png` 互退 | 支持 4096 2x 超采样、表情与口型同步 |
 | **UI 单精灵** (`UIReplace`) | `UI/` | `.png` | `<图集名>/<精灵名>.png` → `<精灵名>.png` | 仅日服，自动动态合页 |
 
 ### 各类型替换细节说明
 
 1. **从者卡面、窄卡面、头像与状态立绘**
    - **通用命名规范**：`[从者 ID]@[突破数]`（突破数通常为 `1`~`4`，部分灵衣从 `11` 开始，具体以实际 ID 为准；部分灵衣的从者 ID 可能会变化）。例如：`4000100@4.png`（奥尔加玛丽满破卡面）。
+   - **快捷替换方式**：卡面、头像与窄条除手动放入目录外，也支持直接在 **3D 闪卡预览界面** 通过相册或文件选择器导入图片/视频并实时套框裁剪，模块会自动按标准命名落盘与切换（详见 [3D 全息闪卡与自定义裁剪上传](#3d-全息闪卡与自定义裁剪上传)）。
    - **不确定命名时**：可临时开启对应的 `Auto*Download` 开关，待自动下载后查看 `AutoDownload/` 文件夹里的实际文件名。
    - **剧情立绘 (`CharaFigure`)**：
      - **文件名**：以游戏内实际资源名为准（不适用上述 `ID@突破数` 命名规范）。
@@ -249,7 +277,7 @@ Mod/
    - 放在 `Mod/UI/<原图集名>/<精灵名>.png` 仅对该图集生效（推荐，避免同名误替换）；直接放在 `Mod/UI/<精灵名>.png` 则对所有图集兜底生效。
 
 4. **战斗模型、特效与宝具资源**
-   - **战斗模型 / 贴图 / 动作 / 武器特效 / 音频**：放入 `Models/` 及对应子目录（`Motion/`、`Camera/`、`Effect/Weapon/`、`Audio/`），进入战斗加载时自动替换。详见 [模型修改参考 (models.md)](https://github.com/Jekyell/F_Replace/blob/main/models.md)。
+   - **战斗模型 / 贴图 / 动作 / 武器特效 / 音频**：放入 `Models/` 及对应子目录（`Motion/`、`Camera/`、`Effect/Weapon/`、`Audio/`），进入战斗加载时自动替换。详见 [模型修改工具](https://t.me/fgomod/898)。
    - **宝具资源与音频**：放入 `Np/` 及 `Np/Audio/` 目录，自动替换对应宝具文件。
 
 5. **指令卡色卡文字图片替换**
@@ -275,6 +303,51 @@ Mod/
 
 ## 特色功能指南
 
+### Live2D 动态立绘与个人空间同步
+
+模块内置原生 OpenGL Live2D 动态立绘引擎（支持宽/高立绘 4096 2x 超采样渲染、表情同步、语音五元音口型联动与手势追踪），并提供个人空间联动体验：
+
+1. **Live2D 资产包放置**
+   - 将资产包按立绘 `imageId` 放入 `Mod/Figure/Live2D/<imageId>/`，目录结构如下：
+     ```text
+     Mod/Figure/Live2D/<imageId>/
+     ├── manifest.json       # 资产清单与对齐视口参数 (必需)
+     ├── model.json          # 图层、骨骼/形变与物理参数 (必需)
+     ├── fgo_faces.json      # FGO 表情编号映射与口型配置 (可选)
+     ├── voice_tracks.json   # 语音口型动画轨道 (可选)
+     └── parts/              # 部件分层贴图 (.webp 或 .png)
+     ```
+   - 开启 `Live2DFigure=1` 后，个人空间、主大厅、剧情等使用该立绘的场景会自动以动态 Live2D 替代静态立绘，支持文件变更热重载（放置或更新 `.reload` 文件亦可触发）。
+   - 开启 `Live2DPointerTrack=1` 后，在屏幕滑动手指时角色视线与头部/身体会自然跟随追踪。
+2. **主大厅同步个人空间从者与互动（`Live2DTerminalSync`）**
+   - 开启后（默认开启），主大厅将改为展示你在 **个人空间设置的中意从者**，点击立绘会直接触发个人空间同款语音与表情互动，不再切换当前编队从者。
+   - 该功能对普通静态立绘同样生效，即使未安装 Live2D 资产包也能单独使用；若习惯原版点击切换编队从者，在 App 配置页即时关闭此项即可。
+3. **记住个人空间立绘形态（`Live2DRememberMyRoomLimit`）**
+   - 开启后（默认开启），你在个人空间内手动切换的再临阶段或灵衣形态会被自动记录到 `Mod/live2d_myroom_limit.ini`，再次进入个人空间或返回主大厅时会自动恢复上次选择的形态。
+
+### 3D 全息闪卡与自定义裁剪上传
+
+在 App 配置页「扩展功能 → 3D 全息闪卡渲染」中可独立开启标准卡面（`HoloCharaGraph`）、从者头像（`HoloFace`）与编队窄条（`HoloNarrowFigure`）的常驻与全屏 3D 闪卡渲染（均按替换图真实分辨率动态渲染，兼顾清晰度与切卡流畅度）。
+
+- **全屏 3D 闪卡预览入口**：
+  - **标准卡面 (`CharaGraph`)**：在从者或概念礼装详情界面 **点击卡面**。
+  - **从者头像 (`Face`)**：在灵基一览常规查看模式下 **长按头像**。
+  - **编队窄条 (`NarrowFigure`)**：**长按窄条卡框左上角的职阶图标**。
+- **游戏内自定义图片 / 视频套框裁剪上传**：
+  - 打开任意闪卡全屏预览后，在侧边控制台的 **「自定义卡面 / 头像 / 窄条 / 视频」** 面板中，可通过 **「相册 / 照片」** 或 **「文件选择器」** 直接导入本地图片或 MP4 视频。
+  - 内置实时卡框套框裁剪编辑器：支持单指拖拽与双指缩放构图，保存后自动按规范导出至对应 `Mod/Figure/` 目录并立即生效，无需重启游戏。
+  - **多方案自由切换与无损重编**：同一从者的同一突破阶段支持保存多张自定义方案并一键切换（未启用方案自动以 `.__disabled_` 命名隔离，原始文件备份于 `Mod/Cache/CustomCardOriginals/` 供随时重新构图）；点击 **「停用自定义」** 即可即时恢复原版或 `AutoDownload` 超分图。
+
+### 无缝转场与全链路性能优化
+
+- **转场优化（`FadeOptimize`，默认开启）**：
+  - 将日常高频纯 UI 界面（礼物盒、任务清单、御主详情、商店/灵衣缝制等）与标题进大厅的常规黑/白屏遮罩替换为 **无缝定格转场**，大幅缩短视觉等待。
+  - 消除进入主大厅关闭公告后的禁触硬直，并在日服安全跳过冷启动静态启动页与 Unity Logo 展示。
+- **宝具前后白屏转黑屏（`NpWhiteFadeToBlack`，默认开启）**：
+  - 将战斗中释放宝具前后的强光白屏过渡替换为护眼黑屏过渡，夜间游玩更舒适。
+- **加载与底层全链路优化（`AssetLoadOptimize` / `RuntimePerfOptimize`，默认开启）**：
+  - 针对冷启动进大厅、回主大厅、编队与灵基/关卡列表滑动、进战加载及战斗渲染热路径做了全链路深度优化，显著降低切场卡顿与掉帧。
+
 ### 自定义加载图像与交互编辑
 
 样例参考与下载：[Load 资源样例](https://github.com/Jekyell/F_Replace/releases/tag/load)
@@ -288,10 +361,10 @@ Mod/
 
 ### 超分图集按需自动下载
 
-开启 `AutoCharaFigureDownload` / `AutoCharaGraphDownload` / `AutoNarrowFigureDownload` / `AutoFaceDownload` / `AutoStatusDownload` 等开关后，游戏在加载对应从者资源时会自动按需从云端拉取超分图集并实时刷新显示。建议国内网络环境挂梯子使用以保证下载稳定。
+开启 `AutoCharaFigureDownload` / `AutoCharaGraphDownload` / `AutoNarrowFigureDownload` / `AutoFaceDownload` / `AutoStatusDownload` 等开关后，游戏在加载对应从者资源时会自动按需从云端拉取高画质超分图集（已适配高画质静态 WebP，体积更小、加载更快）并实时刷新显示。建议国内网络环境挂梯子使用以保证下载稳定。
 
 > [!TIP]
-> - **本地 MOD 始终优先**：若本地目录已手动放入自定义文件（例如 `Figure/CharaGraph/4000100@4.png`），模块会始终优先加载本地文件，不会触发该资源的自动下载，也不会覆盖你的文件。
+> - **本地 MOD 始终优先**：若本地目录已手动放入自定义文件（例如 `Figure/CharaGraph/4000100@4.png`），或通过闪卡预览界面上传了自定义图/视频，模块会始终优先加载本地文件，不会触发该资源的自动下载，也不会覆盖你的文件。
 > - **独立缓存与增量更新**：自动下载的资源统一存放在各子目录的 `AutoDownload/` 文件夹中（例如 `Figure/CharaGraph/AutoDownload/`），支持云端清单增量校验与异常自动重试。
 
 ---
@@ -381,12 +454,10 @@ Mod/ScriptVoice/
 
 <br />
 
-* 带有 **「即时」** 标签的开关（如 3D 全息闪卡、动画跳过、底层性能优化、超分自动下载等）会在游戏内自动热生效。
+* 带有 **「即时」** 标签的开关（如 Live2D 互动、3D 全息闪卡、筛选增强、动画跳过、转场与性能优化、超分自动下载等）会在游戏内自动热生效。
 * 带有 **「需重启」** 标签的开关（如 `UnlockFPS`、`UIReplace`、`FontReplace`、各项核心替换总开关等）需要在彻底关闭并重启游戏后生效。
 
 </details>
-
-
 
 ---
 
@@ -394,4 +465,4 @@ Mod/ScriptVoice/
 
 - [Telegram 频道](https://t.me/fgomod)
 - [日服汉化仓库 (Jekyell/mappings)](https://github.com/Jekyell/mappings)
-- [模型修改参考 (models.md)](https://github.com/Jekyell/F_Replace/blob/main/models.md)
+- [模型修改工具](https://t.me/fgomod/898)
