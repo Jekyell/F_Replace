@@ -1,7 +1,5 @@
 # F_Replace（FGO Replace）
 
-> 本模块完全免费，仅供个人学习与交流使用，任何收费转售行为均与作者无关。唯一官方发布渠道：[Telegram 频道 (@fgomod)](https://t.me/fgomod)
-
 ## 目录
 
 - [快速开始](#快速开始)
