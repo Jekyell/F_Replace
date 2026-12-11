@@ -20,7 +20,6 @@
   - [自定义加载图像与交互编辑](#自定义加载图像与交互编辑)
   - [超分图集按需自动下载](#超分图集按需自动下载)
 - [工具与扩展接口](#工具与扩展接口)
-  - [剧情文本打包工具 (FGSB Tool)](#剧情文本打包工具-fgsb-tool)
   - [剧情文本语音接口 (ScriptVoice)](#剧情文本语音接口-scriptvoice)
 - [常见问题 (FAQ)](#常见问题-faq)
 - [相关链接](#相关链接)
@@ -371,14 +370,6 @@ Mod/
 
 ## 工具与扩展接口
 
-### 剧情文本打包工具 (FGSB Tool)
-
-工具下载：[FGSB Tool Releases](https://github.com/Jekyell/F_Replace/releases/tag/tools)
-
-- **封包**（目录打包为 `.fgsb`）：`./fgsb_tool.exe pack ./剧情文件夹 20250209.fgsb`
-- **解包**（`.fgsb` 解压为目录）：`./fgsb_tool.exe unpack 20250209.fgsb ./剧情文件夹`
-- **读取逻辑**：打包文件存放在 `Mod/ScriptBundle/`。模块会优先读取 `Mod/Script/` 下的 `.txt` 解压文件。推荐直接使用 App 自动拉取，非必要情况下无需手动打包 `.fgsb`。
-
 ### 剧情文本语音接口 (ScriptVoice)
 
 #### 一、文件放置
@@ -408,6 +399,19 @@ Mod/ScriptVoice/
 3. 文本需与游戏台词逐字一致（含标点）；剧情中的 `[r]`、`[charaFace]` 等控制符会自动忽略，JSON 中填写纯文本即可。
 
 - **示例配置下载**：[Telegram 示例配置](https://t.me/fgomod/818)
+
+<details>
+<summary>📦 剧情文本打包工具 (FGSB Tool)（旧版工具，展开查看）</summary>
+
+<br />
+
+工具下载：[FGSB Tool Releases](https://github.com/Jekyell/F_Replace/releases/tag/tools)
+
+- **封包**（目录打包为 `.fgsb`）：`./fgsb_tool.exe pack ./剧情文件夹 20250209.fgsb`
+- **解包**（`.fgsb` 解压为目录）：`./fgsb_tool.exe unpack 20250209.fgsb ./剧情文件夹`
+- **读取逻辑**：打包文件存放在 `Mod/ScriptBundle/`。模块会优先读取 `Mod/Script/` 下的 `.txt` 解压文件。推荐直接使用 App 自动拉取，非必要情况下无需手动打包 `.fgsb`。
+
+</details>
 
 ---
 
