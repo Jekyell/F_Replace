@@ -20,6 +20,7 @@
   - [自定义加载图像与交互编辑](#自定义加载图像与交互编辑)
   - [超分图集按需自动下载](#超分图集按需自动下载)
 - [工具与扩展接口](#工具与扩展接口)
+  - [FGO Live2D 动态立绘制作工具](#fgo-live2d-动态立绘制作工具)
   - [剧情文本语音接口 (ScriptVoice)](#剧情文本语音接口-scriptvoice)
 - [常见问题 (FAQ)](#常见问题-faq)
 - [相关链接](#相关链接)
@@ -307,6 +308,7 @@ Mod/
 模块内置原生 OpenGL Live2D 动态立绘引擎（支持宽/高立绘 4096 2x 超采样渲染、表情同步、语音五元音口型联动与手势追踪），并提供个人空间联动体验：
 
 1. **Live2D 资产包放置**
+   - 资产包可使用 [FGO Live2D 动态立绘制作工具](https://t.me/fgomod/1038) 制作或导入二次修改（详见下文 [工具与扩展接口](#fgo-live2d-动态立绘制作工具)）。
    - 将资产包按立绘 `imageId` 放入 `Mod/Figure/Live2D/<imageId>/`，目录结构如下：
      ```text
      Mod/Figure/Live2D/<imageId>/
@@ -369,6 +371,15 @@ Mod/
 ---
 
 ## 工具与扩展接口
+
+### FGO Live2D 动态立绘制作工具
+
+工具下载：[Telegram 发布页](https://t.me/fgomod/1038)
+
+- 仅适配 **Antigravity（反重力）+ Nano Banana 3**，或多模态模型 + 官方/中转站的 **Nano Banana 3 API**。
+- 解压后用反重力打开目录，直接对话让 AI 制作指定从者（支持导入成品包二次修改）。
+- 导出文件放到 `Mod/Figure/Live2D/` 即可生效。
+- 有任何报错、拆件或效果问题，直接让 AI 自行修改排查即可。
 
 ### 剧情文本语音接口 (ScriptVoice)
 
@@ -470,3 +481,4 @@ Mod/ScriptVoice/
 - [Telegram 频道](https://t.me/fgomod)
 - [日服汉化仓库 (Jekyell/mappings)](https://github.com/Jekyell/mappings)
 - [模型修改工具](https://t.me/fgomod/898)
+- [FGO Live2D 动态立绘制作工具](https://t.me/fgomod/1038)
