@@ -306,7 +306,7 @@ Mod/
 模块内置原生 OpenGL Live2D 动态立绘引擎（支持宽/高立绘 4096 2x 超采样渲染、表情同步、语音五元音口型联动与手势追踪），并提供个人空间联动体验：
 
 1. **Live2D 资产包放置**
-   - 资产包可使用 [FGO Live2D 动态立绘制作工具](https://t.me/fgomod/1038) 制作或导入二次修改（详见下文 [工具与扩展接口](#fgo-live2d-动态立绘制作工具)）。
+   - 资产包可使用 [FGO Live2D 动态立绘制作工具](https://t.me/fgomod/243) 制作或导入二次修改（详见下文 [工具与扩展接口](#fgo-live2d-动态立绘制作工具)）。
    - 将资产包按立绘 `imageId` 放入 `Mod/Figure/Live2D/<imageId>/`，目录结构如下：
      ```text
      Mod/Figure/Live2D/<imageId>/
