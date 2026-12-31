@@ -13,6 +13,7 @@
   - [各类型替换细节说明](#各类型替换细节说明)
 - [特色功能指南](#特色功能指南)
   - [Live2D 动态立绘与个人空间同步](#live2d-动态立绘与个人空间同步)
+  - [游戏大厅与个人房间自定义背景](#游戏大厅与个人房间自定义背景)
   - [3D 全息闪卡与自定义裁剪上传](#3d-全息闪卡与自定义裁剪上传)
   - [无缝转场与全链路性能优化](#无缝转场与全链路性能优化)
   - [自定义加载图像与交互编辑](#自定义加载图像与交互编辑)
@@ -32,13 +33,14 @@
 安装模块并在 LSPosed / LSPatch 中作用于对应区服的 FGO 后，打开模块 App 即可完成日常配置（支持 Root，无 Root 时自动使用 Shizuku）：
 
 - **更新页（日服）**：一键检查并增量拉取汉化仓库，点击编辑按钮可勾选同步忽略列表（对应 `Mod/.gitignore`）。
+- **自定义背景页**：为 **游戏大厅** 与 **个人房间** 分别配置自定义图片或 Live2D 背景包（`.zip`），内置横屏预览、裁剪与即时热重载。
 - **配置页**：
   - 标注 **「即时」** 的开关支持游戏运行中热切换生效，无需重启游戏。
   - 标注 **「需重启」** 的开关修改后需重启游戏生效。
 
 > [!IMPORTANT]
 > **无 Root（LSPatch）用户**：
-> - **推荐使用 Shizuku**：启动并授权 **Shizuku** 后，即可直接通过 App 修改配置、编辑国服替换文本以及更新日服汉化仓库。
+> - **推荐使用 Shizuku**：启动并授权 **Shizuku** 后，即可直接通过 App 修改配置、上传自定义背景、编辑国服替换文本以及更新日服汉化仓库。
 > - **未使用 Shizuku**：请手动编辑对应区服目录下的 `Mod/configs/frep.config`（「即时」项保存后同样自动热生效）；日服推荐设置 `AutoMappingDownload=1` 由游戏启动时自动更新。
 
 ### 汉化文件更新（日服）
@@ -61,7 +63,7 @@
 
 ### 国服使用说明
 
-国服版本（`FRep_CN`）无需下载日服 mapping 汉化仓库。如需反和谐或自定义文本替换，开启 `TextReplace`、`MasterDataReplace`、`LocalizationReplace` 与 `ScriptReplace` 即可；其余图像替换、Live2D 动态立绘与个人空间同步、3D 全息闪卡与自定义裁剪上传、从者/礼装/助战筛选增强、宝具护眼黑屏、无缝转场、动画跳过、帧率解锁、底层全链路性能优化与超分自动下载等功能与日服保持一致。
+国服版本（`FRep_CN`）无需下载日服 mapping 汉化仓库。如需反和谐或自定义文本替换，开启 `TextReplace`、`MasterDataReplace`、`LocalizationReplace` 与 `ScriptReplace` 即可；其余图像替换、Live2D 动态立绘与个人空间同步、游戏大厅/个人房间自定义背景、3D 全息闪卡与自定义裁剪上传、从者/礼装/助战筛选增强、宝具护眼黑屏、无缝转场、动画跳过、帧率解锁、底层全链路性能优化与超分自动下载等功能与日服保持一致。
 
 - **替换词配置**：可在 App 内直接编辑（本地不存在时会自动释放内置默认词库至 `Mod/anti_harmony.json`），也可手动下载 [替换词文件](https://t.me/fgomod/924) 放入 `Mod/anti_harmony.json`（兼容旧路径 `Mod/F_Replace/anti_harmony.json`，优先读取前者）。
 - **卡框名字反和谐**：保持 `ImageReplace=1`，下载 [国服反和谐卡框名字.zip](https://t.me/fgomod/996) 并解压放入 `Mod/Figure/CharaGraph/` 即可。
@@ -127,7 +129,7 @@ AssetLoadOptimize=1                   # 资源并发加载优化 [即时]
 RuntimePerfOptimize=1                 # 底层运行性能优化（冷启动、列表滑动、编队/进战/回大厅全链路加速）[即时]
 SkipServantCombine=0                  # 跳过从者强化动画 [即时]
 SkipLimitUpCombine=0                  # 跳过灵基再临动画 [即时]
-SkipSkillCombine=0                    # 跳过技能强化动画 [即时]
+SkipSkillCombine=0                    # 跳过技能强化动画（含追加技能解锁与强化） [即时]
 SkipTdCombine=0                       # 跳过宝具强化动画 [即时]
 SkipSvtEqCombine=0                    # 跳过概念礼装强化动画 [即时]
 SkipLvExceedCombine=0                 # 跳过圣杯转临动画 [即时]
@@ -142,7 +144,7 @@ FPS=60                                # 目标帧率 (UnlockFPS=1 时生效，�
 ServantTraitFilter=1                  # 从者筛选增强 - 扩展特性筛选项 [即时]
 ServantFilterPresetBar=1              # 从者筛选增强 - 显示顶部快捷筛选预设栏 [即时]
 ServantEquipFilterPreset=1            # 概念礼装筛选预设栏 [即时]
-SupportFilterEnhance=1                # 助战筛选增强（多条件预设筛选控制台）[即时]
+SupportFilterEnhance=1                # 助战筛选增强（多条件预设筛选控制台，日服内置中文译名映射与 20% 羁绊礼装）[即时]
 HoloCharaGraph=0                      # 3D 全息闪卡 - 标准卡面 (CharaGraph) [即时]
 HoloFace=0                            # 3D 全息闪卡 - 从者头像 (Face) [即时]
 HoloNarrowFigure=0                    # 3D 全息闪卡 - 编队窄条 (NarrowFigure) [即时]
@@ -151,7 +153,7 @@ Live2DPointerTrack=1                  # Live2D 手势滑动追踪 [即时]
 Live2DScenario=0                      # 剧情中显示 Live2D（默认关闭，剧情期间使用静态/超分立绘）[即时]
 Live2DTerminalSync=1                  # 主大厅同步个人空间中意从者与语音互动 [即时]
 Live2DRememberMyRoomLimit=1           # 记住个人空间切换的再临阶段/灵衣形态 [即时]
-MyRoomIdleFace=1                      # 个人空间长按自选待机表情与位置缩放 [即时]
+MyRoomIdleFace=1                      # 个人空间与主大厅长按自选待机表情与位置缩放 [即时]
 GrandFormationRedesign=1              # 冠位编成界面重制 [即时]
 
 # ==================== 5. 按需自动下载 ====================
@@ -201,13 +203,17 @@ Mod/
 ├── live2d_myroom_limit.ini                 # 个人空间立绘形态记忆记录 (模块自动管理)
 ├── F_Replace/                              # 文本/数据替换词库 (亦兼容旧路径 F_Replace/anti_harmony.json)
 ├── Cache/                                  # 各类解码缓存、自动下载清单与闪卡原图副本 (模块自动管理)
+├── CustomBg/                               # 游戏大厅与个人房间自定义背景目录 (由 App 管理)
+│   ├── terminal/                           # 游戏大厅背景 (scene.json / assets/ / meta.json / preview.jpg)
+│   └── myroom/                             # 个人房间背景 (scene.json / assets/ / meta.json / preview.jpg)
 ├── Font                                    # 自定义字体 AssetBundle 文件 (仅日服)
 ├── UI/                                     # UI 图集单精灵替换 PNG 目录 (仅日服)
 │   ├── <AtlasName>/                        # 指定图集名匹配 (优先)
 │   └── <SpriteName>.png                    # 全局精灵名兜底匹配
 ├── Figure/
 │   ├── Live2D/                             # Live2D 动态立绘资产包目录
-│   │   └── <imageId>/                      # 按从者立绘 imageId 存放 (含 manifest.json / model.json / parts/)
+│   │   ├── view_adjust.json                # Live2D 独立位移与缩放微调记录 (模块自动管理)
+│   │   └── <imageId>/                      # 按从者立绘 imageId 存放 (manifest.json / model.json / parts/ / 可选 scene/)
 │   ├── CharaFigure/                        # 从者立绘 (Form/ 特殊形态, Lock/ 表情锁定)
 │   │   └── AutoDownload/                   # 自动下载超分图集缓存
 │   ├── CharaGraph/                         # 从者卡面 (国服反和谐卡框名字图亦放于此)
@@ -256,7 +262,8 @@ Mod/
 | **头像** (`Face`) | `Figure/Faces/` | `.mp4`, `.webp`, `.png` | `mp4` → `webp` → `png` | 左上+右上切角，支持 3D 闪卡与游戏内上传裁剪 |
 | **状态立绘** (`Status`) | `Figure/Status/` | `.webp`, `.png`, `.astc`, `.astc.zstd` | `webp` → `png` → `astc` → `astc.zstd` | 支持静态 WebP 与游戏内上传裁剪（不支持动图） |
 | **剧情立绘** (`CharaFigure`) | `Figure/CharaFigure/` | `.png`, `.astc`, `.astc.zstd` | `png` → `astc` → `astc.zstd` | 不支持动图（动态立绘请使用 Live2D） |
-| **Live2D 动态立绘** (`Live2D`) | `Figure/Live2D/<imageId>/` | 资产包 (`manifest.json` + `model.json` + `parts/`) | 部件支持 `.webp` / `.png` 互退 | 支持 4096 2x 超采样、表情与口型同步 |
+| **Live2D 动态立绘** (`Live2D`) | `Figure/Live2D/<imageId>/` | 资产包 (`manifest.json` + `model.json` + `parts/` + 可选 `scene/`) | 部件支持 `.webp` / `.png` 互退 | 支持 4096 2x 超采样、表情口型同步与全屏动态场景特效 |
+| **大厅/房间自定义背景** (`CustomBg`) | `CustomBg/<terminal\|myroom>/` | 静态图片 (`png/jpg/webp/bmp/heic`) 或 Live2D 背景包 (`.zip`) | 角色自带 Live2D 场景优先于槽位自定义背景 | 不支持视频；通过 App「自定义背景」页裁剪预览并部署 |
 | **UI 单精灵** (`UIReplace`) | `UI/` | `.png` | `<图集名>/<精灵名>.png` → `<精灵名>.png` | 仅日服，自动动态合页 |
 
 ### 各类型替换细节说明
@@ -308,10 +315,10 @@ Mod/
 
 ### Live2D 动态立绘与个人空间同步
 
-模块内置原生 OpenGL Live2D 动态立绘引擎（支持宽/高立绘 4096 2x 超采样渲染、表情同步、语音五元音口型联动与手势追踪），并提供个人空间联动体验：
+模块内置原生 OpenGL Live2D 动态立绘与通用数据驱动场景引擎（支持宽/高立绘 4096 2x 超采样渲染、多线程加速解码防切图闪原图、表情同步、语音五元音口型联动、手势追踪以及全屏前/后景特效渲染），并提供个人空间联动体验：
 
 1. **Live2D 资产包放置**
-   - 资产包可使用 [FGO Live2D 动态立绘制作工具](https://t.me/fgomod/243) 制作或导入二次修改（详见下文 [工具与扩展接口](#fgo-live2d-动态立绘制作工具)）。
+   - 资产包可使用 [FGO Live2D 动态立绘制作工具](https://t.me/fgomod/1038) 制作或导入二次修改（详见下文 [工具与扩展接口](#fgo-live2d-动态立绘制作工具)）。
    - 将资产包按立绘 `imageId` 放入 `Mod/Figure/Live2D/<imageId>/`，目录结构如下：
      ```text
      Mod/Figure/Live2D/<imageId>/
@@ -319,17 +326,32 @@ Mod/
      ├── model.json          # 图层、骨骼/形变与物理参数 (必需)
      ├── fgo_faces.json      # FGO 表情编号映射与口型配置 (可选)
      ├── voice_tracks.json   # 语音口型动画轨道 (可选)
+     ├── scene/              # 角色专属动态背景与前景特效 (可选，含 scene.json 与 assets/)
      └── parts/              # 部件分层贴图 (.webp 或 .png)
      ```
    - 开启 `Live2DFigure=1` 后，个人空间、主大厅会自动以动态 Live2D 替代静态立绘（剧情默认回退静态/超分立绘，如需在剧情中也启用请开启 `Live2DScenario=1`），支持文件变更热重载（放置或更新 `.reload` 文件亦可触发）。
+   - **通用动态场景与特效（`scene v1`）**：支持全屏 NGUI 前/后景平面无缝覆盖完整游戏窗口（适配宽屏无黑边），提供多层图像/序列帧、GPU 波浪与帷幕扭曲、无缝 UV 滚动、流光扫光与动态调色、柔边遮罩、2D 视差、粒子动力学（飘雪/花瓣/星爆/流星雨、面部保护淡化与自动帧率降级）及循环关键帧轨道；场景仅在游戏大厅与个人房间主界面显示，进入子界面自动隐藏。
    - 开启 `Live2DPointerTrack=1` 后，在屏幕滑动手指时角色视线与头部/身体会自然跟随追踪。
 2. **主大厅同步个人空间从者与互动（`Live2DTerminalSync`）**
    - 开启后（默认开启），主大厅将改为展示你在 **个人空间设置的中意从者**，点击立绘会直接触发个人空间同款语音与表情互动，不再切换当前编队从者。
    - 该功能对普通静态立绘同样生效，即使未安装 Live2D 资产包也能单独使用；若习惯原版点击切换编队从者，在 App 配置页即时关闭此项即可。
 3. **记住个人空间立绘形态（`Live2DRememberMyRoomLimit`）**
    - 开启后（默认开启），你在个人空间内手动切换的再临阶段或灵衣形态会被自动记录到 `Mod/live2d_myroom_limit.ini`，再次进入个人空间或返回主大厅时会自动恢复上次选择的形态。
-4. **个人空间长按待机表情与位置缩放（`MyRoomIdleFace`）**
-   - 在个人空间**长按从者立绘**弹出面板，可自定义各形态的默认待机表情，并通过三滑条调节立绘的水平/垂直位移与缩放（静态立绘与 Live2D 均支持，自动保存并同步主大厅）。
+4. **个人空间与主大厅长按待机表情与位置缩放（`MyRoomIdleFace`）**
+   - 在个人空间（以及开启 `Live2DTerminalSync` 后的**主大厅**）**长按从者立绘**弹出面板，可自定义各形态的默认待机表情，并通过三滑条调节立绘的水平/垂直位移与缩放（静态立绘与 Live2D 均支持，自动保存并双端同步）。
+
+### 游戏大厅与个人房间自定义背景
+
+模块 App 底部导航内置 **「自定义背景」** 页面（日服与国服均支持，Root / Shizuku 均可使用），可分别为 **游戏大厅** 与 **个人房间** 设置不同的自定义背景：
+
+- **支持格式**：
+  - **静态图片**：通过系统媒体选择器或文件选择器导入 `PNG / JPG / WebP / BMP / HEIC` 图片，内置横屏预览与拖拽缩放裁剪，自动保留原图以便随时重新构图。
+  - **Live2D 动态背景包（`.zip`）**：通过文件选择器导入由工作台「背景模式」导出的标准 Live2D 背景包（也兼容从角色成品包中自动提取 `scene/`），模块会自动安全解压并生成静态预览与可选裁剪；动态粒子/波浪等实时效果进入游戏即可呈现。
+  - *注意：不支持视频文件（`.mp4` / `.webm` 等会被拦截提示）。*
+- **部署与管理**：保存后自动写入 `Mod/CustomBg/terminal/`（游戏大厅）或 `Mod/CustomBg/myroom/`（个人房间）并触发 `.reload` 热重载，无需重启游戏；每个槽位均支持独立开关、重新裁剪或一键恢复游戏默认背景。
+- **作用域与优先级规则**：
+  - 仅在 **游戏大厅主界面** 与 **个人房间主界面** 显示，进入中意从者选择、图鉴、商店、关卡地图等其他子界面时自动隐藏，避免覆盖常规界面 UI。
+  - 若当前展示的从者自带 **Live2D 角色专属背景**（资产包内包含 `scene/scene.json`），则 **角色自带背景优先级高于此处设置的自定义背景**。
 
 ### 3D 全息闪卡与自定义裁剪上传
 
@@ -384,7 +406,7 @@ Mod/
 
 - 仅适配 **Antigravity（反重力）+ Nano Banana 3**，或多模态模型 + 官方/中转站的 **Nano Banana 3 API**。
 - 解压后用反重力打开目录，直接对话让 AI 制作指定从者（支持导入成品包二次修改）。
-- 导出文件放到 `Mod/Figure/Live2D/` 即可生效。
+- 工作台内置 **角色模式** 与独立 **背景模式**，提供「眼眉/嘴型交互精调台」、「物理调参」以及「场景与特效」可视化编辑器（支持波浪帷幕、无缝滚动、流光扫光、粒子系统与循环关键帧）；可一键导出角色 Live2D 包放入 `Mod/Figure/Live2D/`，或导出独立 Live2D 背景 `.zip` 直接导入 App「自定义背景」页（亦支持 ADB 一键推送）。
 - 有任何报错、拆件或效果问题，直接让 AI 自行修改排查即可。
 
 ### 剧情文本语音接口 (ScriptVoice)
