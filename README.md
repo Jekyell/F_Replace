@@ -183,10 +183,11 @@ LoadingFPS=24                         # 加载图动画播放帧率 (单位: FPS
 
 - **日服**：`/sdcard/Android/data/com.aniplex.fategrandorder/files/Mod/`
 - **B 服**：`/sdcard/Android/data/com.bilibili.fatego/files/Mod/`
-- **4399 渠道服**：`/sdcard/Android/data/com.bilibili.fgo.m4399/files/Mod/`
+- **4399**：`/sdcard/Android/data/com.bilibili.fgo.m4399/files/Mod/`
 - **小米**：`/sdcard/Android/data/com.bilibili.fgo.mi/files/Mod/`
 - **九游**：`/sdcard/Android/data/com.bilibili.fgo.uc/files/Mod/`
 - **华为**：`/sdcard/Android/data/com.bilibili.fgo.huawei/files/Mod/`
+- **vivo**：`/sdcard/Android/data/com.bilibili.fgo.vivo/files/Mod/`
 
 ```text
 Mod/
